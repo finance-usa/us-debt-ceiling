@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US Debt Ceiling - Understanding America's Borrowing Limit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.8/index.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5.0.12/index.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        navy: {
+                            50: '#f0f3f9',
+                            100: '#d9e0ef',
+                            200: '#b3c1df',
+                            300: '#8da2cf',
+                            400: '#6783bf',
+                            500: '#4164af',
+                            600: '#34508c',
+                            700: '#273c69',
+                            800: '#1a2846',
+                            900: '#0d1423',
+                        },
+                        crimson: {
+                            500: '#dc2626',
+                            600: '#b91c1c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .hero-gradient {
+            background: linear-gradient(135deg, #0d1423 0%, #1a2846 40%, #273c69 70%, #34508c 100%);
+        }
+        .stat-card:hover { transform: translateY(-6px); }
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; opacity: 0; }
+        .fade-in-delay-1 { animation-delay: 0.2s; }
+        .fade-in-delay-2 { animation-delay: 0.4s; }
+        .fade-in-delay-3 { animation-delay: 0.6s; }
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: translateY(20px); }
+        }
+        .ticker {
+            animation: ticker 30s linear infinite;
+        }
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .pulse-dot {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 text-gray-800">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-navy-900/95 backdrop-blur-md z-50 border-b border-navy-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-crimson-500 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <span class="text-white font-serif text-xl font-bold">US Debt Ceiling</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#overview" class="text-navy-200 hover:text-white transition-colors text-sm font-medium">Overview</a>
+                    <a href="#history" class="text-navy-200 hover:text-white transition-colors text-sm font-medium">History</a>
+                    <a href="#impact" class="text-navy-200 hover:text-white transition-colors text-sm font-medium">Impact</a>
+                    <a href="#global" class="text-navy-200 hover:text-white transition-colors text-sm font-medium">Global Effects</a>
+                    <a href="#faq" class="text-navy-200 hover:text-white transition-colors text-sm font-medium">FAQ</a>
+                </div>
+                <button id="mobileMenuBtn" class="md:hidden text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-navy-800 border-t border-navy-700">
+            <div class="px-4 py-3 space-y-2">
+                <a href="#overview" class="block text-navy-200 hover:text-white py-2 text-sm">Overview</a>
+                <a href="#history" class="block text-navy-200 hover:text-white py-2 text-sm">History</a>
+                <a href="#impact" class="block text-navy-200 hover:text-white py-2 text-sm">Impact</a>
+                <a href="#global" class="block text-navy-200 hover:text-white py-2 text-sm">Global Effects</a>
+                <a href="#faq" class="block text-navy-200 hover:text-white py-2 text-sm">FAQ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breaking News Ticker -->
+    <div class="fixed top-16 w-full bg-crimson-600 z-40 overflow-hidden">
+        <div class="flex items-center h-8">
+            <div class="bg-crimson-500 px-3 py-1 flex items-center space-x-1 shrink-0 z-10">
+                <span class="pulse-dot w-2 h-2 bg-white rounded-full inline-block"></span>
+                <span class="text-white text-xs font-bold uppercase">Live</span>
+            </div>
+            <div class="overflow-hidden whitespace-nowrap">
+                <div class="ticker inline-block">
+                    <span class="text-white text-xs px-8">🏛️ US National Debt exceeds $36 Trillion</span>
+                    <span class="text-white text-xs px-8">📊 Debt-to-GDP ratio at historic highs</span>
+                    <span class="text-white text-xs px-8">⚠️ Congressional budget negotiations ongoing</span>
+                    <span class="text-white text-xs px-8">🌍 Global markets watching US fiscal policy closely</span>
+                    <span class="text-white text-xs px-8">🏛️ US National Debt exceeds $36 Trillion</span>
+                    <span class="text-white text-xs px-8">📊 Debt-to-GDP ratio at historic highs</span>
+                    <span class="text-white text-xs px-8">⚠️ Congressional budget negotiations ongoing</span>
+                    <span class="text-white text-xs px-8">🌍 Global markets watching US fiscal policy closely</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient pt-32 pb-20 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <defs>
+                    <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                        <path d="M 10 0 L 0 0 0 10" fill="none" stroke="white" stroke-width="0.5"/>
+                    </pattern>
+                </defs>
+                <rect width="100" height="100" fill="url(#grid)"/>
+            </svg>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="fade-in inline-flex items-center bg-navy-700/50 rounded-full px-4 py-2 mb-6 border border-navy-500/30">
+                    <span class="w-2 h-2 bg-crimson-500 rounded-full mr-2 pulse-dot"></span>
+                    <span class="text-navy-200 text-sm">Updated December 2026</span>
+                </div>
+                <h1 class="fade-in fade-in-delay-1 font-serif text-4xl sm:text-5xl lg:text-6xl text-white font-bold leading-tight mb-6">
+                    Understanding the <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-yellow-400">US Debt Ceiling</span>
+                </h1>
+                <p class="fade-in fade-in-delay-2 text-navy-200 text-lg sm:text-xl max-w-3xl mx-auto mb-10 leading-relaxed">
+                    A comprehensive guide to America's borrowing limit, its history, implications, and the far-reaching consequences for both domestic policy and the global financial system.
+                </p>
+                <div class="fade-in fade-in-delay-3 flex flex-wrap justify-center gap-4">
+                    <a href="#overview" class="bg-crimson-500 hover:bg-crimson-600 text-white px-8 py-3 rounded-lg font-semibold transition-all shadow-lg shadow-crimson-500/25 hover:shadow-crimson-500/40">
+                        Learn More
+                    </a>
+                    <a href="#impact" class="border border-navy-400 text-navy-200 hover:bg-navy-700/50 px-8 py-3 rounded-lg font-semibold transition-all">
+                        View Impact
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Decorative Elements -->
+        <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-gray-50 to-transparent"></div>
+    </section>
+
+    <!-- Simple Embedded Video Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <span class="text-crimson-500 font-semibold text-sm uppercase tracking-wider">Featured Video</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-navy-800 font-bold mt-2">Watch: The Debt Ceiling Explained</h2>
+                <div class="w-16 h-1 bg-crimson-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+            <div class="flex justify-center">
+                <iframe 
+                    width="560" 
+                    height="315" 
+                    src="https://www.youtube.com/embed/k-XgKRJUEgQ?si=TOncyKcze93Hpi_j" 
+                    title="YouTube video player" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    referrerpolicy="strict-origin-when-cross-origin" 
+                    allowfullscreen
+                    class="rounded-xl shadow-2xl max-w-full">
+                </iframe>
+            </div>
+            <p class="text-center text-gray-500 text-sm mt-6 italic">
+                A visual breakdown of how the US debt ceiling works and why it matters for every American.
+            </p>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="relative -mt-10 z-20 max-w-6xl mx-auto px-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="stat-card bg-white rounded-xl shadow-xl p-6 text-center transition-all duration-300 border border-gray-100">
+                <div class="text-3xl font-bold text-crimson-500 mb-1">$36T+</div>
+                <div class="text-sm text-gray-500 font-medium">Current National Debt</div>
+            </div>
+            <div class="stat-card bg-white rounded-xl shadow-xl p-6 text-center transition-all duration-300 border border-gray-100">
+                <div class="text-3xl font-bold text-navy-600 mb-1">122%</div>
+                <div class="text-sm text-gray-500 font-medium">Debt-to-GDP Ratio</div>
+            </div>
+            <div class="stat-card bg-white rounded-xl shadow-xl p-6 text-center transition-all duration-300 border border-gray-100">
+                <div class="text-3xl font-bold text-navy-600 mb-1">Since 1917</div>
+                <div class="text-sm text-gray-500 font-medium">Debt Ceiling in Effect</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section id="overview" class="py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-crimson-500 font-semibold text-sm uppercase tracking-wider">Overview</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-navy-800 font-bold mt-2">What Is the US Debt Ceiling?</h2>
+                <div class="w-16 h-1 bg-crimson-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+            <div class="prose prose-lg max-w-none text-gray-700 leading-relaxed space-y-6">
+                <p>
+                    The <a href="https://finance.yahoo.com/news/why-scope-never-rated-us-172438556.html" target="_blank" rel="noopener" class="text-crimson-500 hover:text-crimson-600 font-semibold underline decoration-crimson-500/30 hover:decoration-crimson-500 transition-colors">US debt ceiling</a> is a legislative cap on the total amount of money that the United States federal government is authorized to borrow to meet its existing legal obligations. These obligations include Social Security and Medicare benefits, military salaries, interest on the national debt, tax refunds, and other payments. In essence, it is the maximum amount of debt that the Treasury Department can issue to the public and other government agencies. Unlike many other countries, the United States requires congressional approval to increase this borrowing limit, making it a uniquely American political and fiscal mechanism that has become a recurring source of tension in Washington.
+                </p>
+                <p>
+                    The concept originated with the Second Liberty Bond Act of 1917, which was passed to simplify the borrowing process during World War I. Before this legislation, Congress had to approve each individual bond issuance. The debt ceiling was created as an aggregate limit to give the Treasury more flexibility while still maintaining congressional oversight. Over the decades, the limit has been raised, suspended, or modified more than 100 times, reflecting the growing scale of federal spending and the expanding role of the US government in the economy. Each time the ceiling approaches its limit, it triggers intense political negotiations between the executive branch and Congress, often with significant implications for financial markets and investor confidence worldwide.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section id="history" class="py-20 bg-navy-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-10 left-10 w-72 h-72 bg-white rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 bg-crimson-500 rounded-full blur-3xl"></div>
+        </div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-crimson-400 font-semibold text-sm uppercase tracking-wider">Historical Context</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">A History of Debt Limit Crises</h2>
+                <div class="w-16 h-1 bg-crimson-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-navy-800/60 backdrop-blur-sm rounded-2xl p-8 border border-navy-700/50">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-navy-700 rounded-xl flex items-center justify-center mr-4">
+                            <span class="text-2xl">📜</span>
+                        </div>
+                        <h3 class="text-xl font-bold">Early Years (1917–1980)</h3>
+                    </div>
+                    <p class="text-navy-200 leading-relaxed">
+                        The debt ceiling was established in 1917 and underwent several modifications throughout the early 20th century. During the Great Depression and World War II, the limit was raised substantially to fund massive government programs and military operations. The Public Debt Act of 1939 established the first general limit on federal debt at $45 billion. By the end of World War II, the debt had ballooned to over $258 billion, demonstrating how wartime spending consistently pushed the boundaries of the borrowing cap.
+                    </p>
+                </div>
+                <div class="bg-navy-800/60 backdrop-blur-sm rounded-2xl p-8 border border-navy-700/50">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-navy-700 rounded-xl flex items-center justify-center mr-4">
+                            <span class="text-2xl">📈</span>
+                        </div>
+                        <h3 class="text-xl font-bold">Modern Era (1980–2020)</h3>
+                    </div>
+                    <p class="text-navy-200 leading-relaxed">
+                        The debt ceiling became an increasingly politicized tool starting in the 1980s. The Gramm-Rudman-Hollings Act of 1985 attempted to enforce deficit reduction through automatic spending cuts if targets were not met. Throughout the 1990s and 2000s, the limit was raised repeatedly as budget deficits grew. The 2008 financial crisis and subsequent economic stimulus measures caused federal debt to surge dramatically, pushing the ceiling from approximately $10 trillion in 2008 to over $27 trillion by 2020.
+                    </p>
+                </div>
+                <div class="bg-navy-800/60 backdrop-blur-sm rounded-2xl p-8 border border-navy-700/50">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-navy-700 rounded-xl flex items-center justify-center mr-4">
+                            <span class="text-2xl">⚡</span>
+                        </div>
+                        <h3 class="text-xl font-bold">The 2011 Standoff</h3>
+                    </div>
+                    <p class="text-navy-200 leading-relaxed">
+                        Perhaps the most consequential debt ceiling crisis occurred in 2011, when political brinkmanship brought the United States to the verge of default. The standoff resulted in Standard & Poor's downgrading the US credit rating from AAA to AA+ for the first time in history. The crisis cost taxpayers an estimated $1.9 billion in additional borrowing costs in the following quarter alone and sent shockwaves through global financial markets, demonstrating the real economic consequences of political dysfunction.
+                    </p>
+                </div>
+                <div class="bg-navy-800/60 backdrop-blur-sm rounded-2xl p-8 border border-navy-700/50">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-navy-700 rounded-xl flex items-center justify-center mr-4">
+                            <span class="text-2xl">🏛️</span>
+                        </div>
+                        <h3 class="text-xl font-bold">Recent Developments (2023–2026)</h3>
+                    </div>
+                    <p class="text-navy-200 leading-relaxed">
+                        The Fiscal Responsibility Act of 2023 suspended the debt ceiling through January 2025, setting new spending caps as part of a bipartisan compromise. Since then, the national debt has continued its upward trajectory, driven by a combination of defense spending, social program costs, and interest payments on existing debt. As of 2026, the debate over fiscal responsibility continues to dominate political discourse, with both parties offering competing visions for addressing the nation's long-term fiscal challenges.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section id="impact" class="py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-crimson-500 font-semibold text-sm uppercase tracking-wider">Domestic Impact</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-navy-800 font-bold mt-2">Consequences of Hitting the Ceiling</h2>
+                <div class="w-16 h-1 bg-crimson-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+            <div class="prose prose-lg max-w-none text-gray-700 leading-relaxed space-y-6">
+                <p>
+                    If the United States were to actually breach the debt ceiling, the consequences would be catastrophic and far-reaching. The federal government would be unable to pay all of its bills on time, potentially leading to delayed Social Security checks, halted military pay, interrupted Medicare payments to healthcare providers, and a default on Treasury bond interest payments. A default on US sovereign debt would be unprecedented in modern American history and would fundamentally undermine the confidence that global investors have placed in US Treasury securities as the world's safest financial asset.
+                </p>
+                <p>
+                    The economic fallout would extend well beyond government operations. Interest rates would likely spike as investors demanded higher yields to compensate for the increased risk of holding US debt. Mortgage rates, credit card rates, and auto loan rates would all rise, placing additional financial burdens on American families. The stock market would likely experience severe declines, wiping out trillions of dollars in household wealth. Business confidence would plummet, potentially triggering a recession. Federal employees and government contractors would face furloughs or delayed payments, creating ripple effects throughout the economy.
+                </p>
+                <p>
+                    Beyond the immediate economic damage, a debt ceiling breach would have profound long-term consequences for America's standing in the world. The US dollar's status as the world's primary reserve currency is underpinned by the belief that the United States will always honor its financial obligations. A default would call this assumption into question, potentially accelerating the diversification of global reserves away from the dollar. This shift could reduce America's ability to finance its deficits cheaply and diminish its geopolitical influence. The <a href="https://www.fxempire.com/news/article/fragile-middle-east-truce-heightens-geo-political-macroeconomic-risks-including-for-europe-1529326" target="_blank" rel="noopener" class="text-crimson-500 hover:text-crimson-600 font-semibold underline decoration-crimson-500/30 hover:decoration-crimson-500 transition-colors">fragile middle east truce</a> and other diplomatic efforts also depend on the perception of American strength and stability, which a fiscal crisis would seriously undermine.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Effects Section -->
+    <section id="global" class="py-20 bg-gradient-to-b from-gray-100 to-gray-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-crimson-500 font-semibold text-sm uppercase tracking-wider">Global Perspective</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-navy-800 font-bold mt-2">International Ramifications</h2>
+                <div class="w-16 h-1 bg-crimson-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                <div class="space-y-6 text-gray-700 leading-relaxed">
+                    <p>
+                        The US debt ceiling is not merely a domestic concern — it is a matter of profound <a href="https://youtu.be/ERnNiQC58Vw?si=cJmHBhSWHrj9sw1q" target="_blank" rel="noopener" class="text-crimson-500 hover:text-crimson-600 font-semibold underline decoration-crimson-500/30 hover:decoration-crimson-500 transition-colors">global economic</a> significance. Because US Treasury securities serve as the bedrock of the international financial system, any threat to their safety reverberates across every major economy. Foreign governments, central banks, pension funds, and institutional investors around the world hold trillions of dollars in US government bonds. A crisis of confidence in these assets would trigger a worldwide financial upheaval.
+                    </p>
+                    <p>
+                        Countries like Japan and China, which are among the largest foreign holders of US debt, would face significant losses on their reserves. Emerging market economies would be particularly vulnerable, as capital would likely flee to perceived safe havens, causing currency depreciation and rising borrowing costs. The global banking system, which uses Treasuries as collateral for countless transactions, would face severe liquidity pressures. International trade could contract as financing becomes more expensive and uncertain.
+                    </p>
+                    <p>
+                        The interconnected nature of modern finance means that a US debt crisis would not be contained within American borders. European banks with significant US asset exposure would face stress. Asian economies dependent on export markets would suffer from reduced American demand. The International Monetary Fund and World Bank have repeatedly warned that US fiscal brinkmanship poses a systemic risk to the global economy. Each debt ceiling standoff erodes confidence incrementally, encouraging other nations to explore alternatives to dollar-denominated assets and potentially reshaping the architecture of international finance.
+                    </p>
+                </div>
+                <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+                    <h3 class="font-serif text-xl font-bold text-navy-800 mb-6">Key Global Holders of US Debt</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700">Japan</span>
+                                <span class="text-sm font-semibold text-navy-600">$1.08T</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-navy-600 h-3 rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700">China</span>
+                                <span class="text-sm font-semibold text-navy-600">$770B</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-crimson-500 h-3 rounded-full" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700">United Kingdom</span>
+                                <span class="text-sm font-semibold text-navy-600">$700B</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-navy-400 h-3 rounded-full" style="width: 59%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700">Belgium</span>
+                                <span class="text-sm font-semibold text-navy-600">$340B</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-navy-300 h-3 rounded-full" style="width: 29%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700">Canada</span>
+                                <span class="text-sm font-semibold text-navy-600">$310B</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-navy-200 h-3 rounded-full" style="width: 26%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-400 mt-6">Approximate figures as of 2026. Source: US Treasury data.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-crimson-500 font-semibold text-sm uppercase tracking-wider">FAQ</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-navy-800 font-bold mt-2">Frequently Asked Questions</h2>
+                <div class="w-16 h-1 bg-crimson-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+            <div class="space-y-4">
+                <div class="faq-item bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between hover:bg-gray-50 transition-colors" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-navy-800">What happens if the debt ceiling is not raised?</span>
+                        <svg class="faq-icon w-5 h-5 text-gray-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5">
+                        <p class="text-gray-600 leading-relaxed">If the debt ceiling is not raised and the government exhausts its borrowing authority, the Treasury would be unable to pay all obligations on time. This could result in delayed payments to government employees, beneficiaries, and contractors, as well as a potential default on US debt. The economic consequences would be severe, including market turmoil, higher interest rates, and possible recession.</p>
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between hover:bg-gray-50 transition-colors" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-navy-800">Who has the authority to raise the debt ceiling?</span>
+                        <svg class="faq-icon w-5 h-5 text-gray-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5">
+                        <p class="text-gray-600 leading-relaxed">Only Congress has the authority to raise or suspend the debt ceiling. Legislation to increase the limit must pass both the House of Representatives and the Senate and be signed by the President. This requirement makes the debt ceiling a powerful political tool, as the party not controlling the White House can use it as leverage in budget negotiations.</p>
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between hover:bg-gray-50 transition-colors" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-navy-800">Has the US ever defaulted on its debt?</span>
+                        <svg class="faq-icon w-5 h-5 text-gray-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5">
+                        <p class="text-gray-600 leading-relaxed">The United States has never technically defaulted on its debt in the modern era, though it came dangerously close in 2011 and 2023. There were some technical delays in payments during the 1979 episode, but a full-scale default has been avoided. The 14th Amendment of the Constitution states that "the validity of the public debt of the United States shall not be questioned," which some legal scholars argue would require the President to continue borrowing even if the ceiling is reached.</p>
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between hover:bg-gray-50 transition-colors" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-navy-800">How does the debt ceiling affect everyday Americans?</span>
+                        <svg class="faq-icon w-5 h-5 text-gray-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5">
+                        <p class="text-gray-600 leading-relaxed">The debt ceiling affects everyday Americans in numerous ways. Even the threat of a default can cause interest rates to rise, making mortgages, car loans, and credit cards more expensive. Government benefit payments could be delayed. Federal employee salaries might be interrupted. Stock market declines could reduce retirement savings. The cost of borrowing for the entire economy increases when investors perceive higher risk in US government debt, ultimately affecting the cost of living for all Americans.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 hero-gradient relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-crimson-500 rounded-full blur-3xl"></div>
+        </div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="font-serif text-3xl sm:text-4xl text-white font-bold mb-6">Stay Informed on Fiscal Policy</h2>
+            <p class="text-navy-200 text-lg mb-8 max-w-2xl mx-auto">
+                The US debt ceiling remains one of the most critical issues facing the nation. Understanding its implications is essential for every citizen and investor.
+            </p>
+            <a href="#overview" class="inline-block bg-crimson-500 hover:bg-crimson-600 text-white px-10 py-4 rounded-lg font-semibold transition-all shadow-lg shadow-crimson-500/25 hover:shadow-crimson-500/40 text-lg">
+                Back to Top ↑
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-900 text-navy-300 py-12 border-t border-navy-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-8 h-8 bg-crimson-500 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <span class="text-white font-serif text-lg font-bold">US Debt Ceiling</span>
+                    </div>
+                    <p class="text-sm leading-relaxed">Providing comprehensive information and analysis on the United States debt ceiling, fiscal policy, and their implications for the economy.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#overview" class="hover:text-white transition-colors">Overview</a></li>
+                        <li><a href="#history" class="hover:text-white transition-colors">History</a></li>
+                        <li><a href="#impact" class="hover:text-white transition-colors">Impact</a></li>
+                        <li><a href="#global" class="hover:text-white transition-colors">Global Effects</a></li>
+                        <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Disclaimer</h4>
+                    <p class="text-sm leading-relaxed">This website is for informational and educational purposes only. It does not constitute financial, investment, or legal advice. Always consult with qualified professionals for advice specific to your situation.</p>
+                </div>
+            </div>
+            <div class="border-t border-navy-800 pt-8 text-center text-sm">
+                <p>&copy; 2026 US Debt Ceiling. All rights reserved. For informational purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // FAQ toggle
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('.faq-icon');
+            const isHidden = content.classList.contains('hidden');
+
+            // Close all other FAQs
+            document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.faq-icon').forEach(i => i.style.transform = 'rotate(0deg)');
+
+            if (isHidden) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Close mobile menu if open
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
